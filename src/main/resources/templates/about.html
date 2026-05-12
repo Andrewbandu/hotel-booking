@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про нас - Готель "Відпочинок"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav th:replace="~{nav :: navbar}"></nav>
+
+<div class="hero-section bg-hotel">
+    <div class="container d-flex justify-content-center py-5">
+        <div class="card-glass-about col-md-8 col-lg-7 text-center shadow-lg">
+            <h1 class="display-4 fw-bold mb-4 text-dark">Наша історія</h1>
+
+            <div class="about-text text-start px-md-4">
+                <p class="lead text-dark fw-normal mb-4">
+                    Готель "Відпочинок" засновано у 1995 році у самому серці Львова.
+                    Ми поєднуємо багатовікові традиції гостинності з сучасними стандартами комфорту.
+                </p>
+
+                <p class="text-muted mb-5" style="line-height: 1.8;">
+                    Наш готель — це не просто місце для ночівлі, а простір, де кожен гість
+                    відчуває домашній затишок у поєднанні з сервісом світового рівня.
+                    Ми пишаємося тим, що створюємо незабутню атмосферу для вашого релаксу.
+                </p>
+            </div>
+
+            <a href="/contacts" class="btn-custom py-3 px-5 text-decoration-none">Зв'язатися з нами →</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

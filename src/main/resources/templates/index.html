@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Готель "Відпочинок" - Головна</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav th:replace="~{nav :: navbar}"></nav>
+
+<div class="hero-section bg-hotel">
+  <div class="container text-center text-white">
+
+    <div th:if="${param.welcome}" class="alert alert-info alert-dismissible fade show rounded-pill shadow-lg mb-5 mx-auto col-md-6" role="alert" style="background: rgba(0, 180, 255, 0.2); border: 1px solid var(--primary); color: white; backdrop-filter: blur(10px);">
+      <strong>Вітаємо!</strong> Ви успішно увійшли в систему. Приємного відпочинку!
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <h1 class="display-1 fw-bold mb-4 text-shadow">Відпочинок вашої мрії</h1>
+    <p class="lead mb-5 fs-2 fw-light text-shadow">Найкращий сервіс та природа в одному місці.</p>
+
+    <a href="/rooms" class="btn-custom btn-lg shadow-lg" style="text-decoration: none; padding: 18px 50px;">
+      Обрати номер
+    </a>
+
+  </div>
+</div>
+<footer th:replace="~{footer :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

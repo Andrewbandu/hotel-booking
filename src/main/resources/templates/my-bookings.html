@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мої бронювання - Готель "Відпочинок"</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav th:replace="~{nav :: navbar}"></nav>
+
+<div class="hero-section bg-hotel">
+  <div class="container col-lg-8 mx-auto py-5 mt-5">
+    <h2 class="text-white text-center mb-5 fw-bold display-5 text-shadow">Ваші замовлення</h2>
+
+    <div th:if="${#lists.isEmpty(bookings)}" class="text-center p-5 rounded-4 shadow-lg" style="background: rgba(15,15,15,0.85); backdrop-filter: blur(15px);">
+      <h3 class="text-white opacity-75">У вас поки немає активних бронювань</h3>
+      <a href="/rooms" class="btn-custom mt-4 text-decoration-none">Забронювати номер</a>
+    </div>
+
+    <div class="card border-0 rounded-4 shadow-lg mb-4 bg-white overflow-hidden" th:each="res : ${bookings}">
+      <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+          <div>
+            <span class="badge bg-primary mb-2 px-3 py-2 rounded-pill shadow-sm fs-6">Номер №[[${res.room.roomNumber}]]</span>
+            <h3 class="fw-bold text-dark mb-0" th:text="${res.room.roomType.name}">Standard</h3>
+          </div>
+          <div class="text-end">
+            <span class="d-block small text-dark fw-bolder text-uppercase mb-1" style="letter-spacing: 1px;">До сплати:</span>
+            <h2 class="fw-bold mb-0 text-primary" th:text="${res.totalPrice} + ' ₴'">0 ₴</h2>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <p class="mb-2 text-secondary small fw-bold text-uppercase" style="letter-spacing: 0.5px;">📅 Термін проживання:</p>
+            <p class="fw-bold fs-5 text-dark mb-0">
+              <span th:text="${res.checkInDate}">2026-05-20</span>
+              <span class="mx-2 text-muted">—</span>
+              <span th:text="${res.checkOutDate}">2026-05-27</span>
+            </p>
+          </div>
+
+          <div class="col-md-6 border-start-md ps-md-4" th:if="${not #lists.isEmpty(res.services)}">
+            <p class="mb-2 text-secondary small fw-bold text-uppercase" style="letter-spacing: 0.5px;">🛠 Замовлені послуги:</p>
+            <ul class="list-unstyled mb-0">
+              <li th:each="s : ${res.services}" class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-circle-check text-success me-2"></i>
+                <span th:text="${s.serviceName}">Назва послуги</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top d-flex justify-content-end">
+          <form th:action="@{/cancel-booking}" method="post" onsubmit="return confirm('Ви впевнені, що хочете скасувати це бронювання? Цю дію неможливо відмінити.');">
+            <input type="hidden" name="bookingId" th:value="${res.id}">
+            <button type="submit" class="btn btn-outline-danger rounded-pill fw-bold px-4 py-2" style="transition: 0.3s;">
+              <i class="fa-solid fa-trash-can me-2"></i> Скасувати
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
